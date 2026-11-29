@@ -11,11 +11,11 @@ redirect_from:
 <span class="anchor" id="about-me"></span>
 
 <div class="intro-copy">
-  <p>I am a PhD candidate in Computer Science at the University of Warwick, supervised by <a href="https://scholar.google.com/citations?user=SSbjWKAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Hongkai Wen on Google Scholar">Prof. Hongkai Wen</a> and <a href="https://scholar.google.com/citations?user=0MtAVz4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Jianfeng Feng on Google Scholar">Prof. Jianfeng Feng</a> at University of Warwick, and <a href="https://scholar.google.com/citations?user=UpP9hJ8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Quanying Liu on Google Scholar">Prof. Quanying Liu</a> at the Southern University of Science and Technology. My research lies at the intersection of artificial intelligence, neuroimaging, and computational neuroscience.</p>
+  <p>I study how functional brain organization varies across individuals and how fMRI foundation models can capture those differences to guide personalized neuromodulation. I use large-scale fMRI and EEG data to study brain development and build individualized brain atlases.</p>
 
-  <p>My research develops fine-grained brain foundation models for learning generalizable representations from large-scale fMRI and EEG data. I am particularly interested in functional brain organization, neurodevelopment, and individual variability. I further connect individualized brain representations with personalized brain parcellation and computational neuromodulation, with the long-term goal of linking brain representation, organization, and intervention within a unified framework for personalized neuroscience.</p>
+  <p>I am a PhD candidate in Computer Science at the University of Warwick, supervised by <a href="https://scholar.google.com/citations?user=SSbjWKAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Hongkai Wen on Google Scholar">Prof. Hongkai Wen</a> and <a href="https://scholar.google.com/citations?user=0MtAVz4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Jianfeng Feng on Google Scholar">Prof. Jianfeng Feng</a> at Warwick, and <a href="https://scholar.google.com/citations?user=UpP9hJ8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Quanying Liu on Google Scholar">Prof. Quanying Liu</a> at the Southern University of Science and Technology (SUSTech), where I have been a visiting student.</p>
 
-  <p>For more on our fMRI foundation-model research, please visit <a href="https://www.fmriatlas.com/">fMRIatlas</a>.</p>
+  <p>Explore our fMRI foundation models at <a href="https://www.fmriatlas.com/">fMRIatlas</a>.</p>
 </div>
 
 <figure class="research-workflow">
@@ -35,9 +35,12 @@ redirect_from:
 # News
 
 <ul class="news-list">
+  <li><span>2026.10</span><div>Our <a href="https://doi.org/10.1007/s12264-026-01738-8">study of theta-band stimulation and food reward prediction errors</a> was published in <em>Neuroscience Bulletin</em>.</div></li>
   <li><span>2026.09</span><div><strong>FlatClip</strong> was accepted to NeurIPS 2026.</div></li>
   <li><span>2026.09</span><div><strong>BrainWorld</strong> was selected for an oral presentation at NeurIPS 2026.</div></li>
-  <li><span>2026</span><div><strong>Omni-fMRI</strong> and <strong>FlexiBrain</strong> were accepted to ICML and ECCV; <strong>Brain-DiT</strong> was selected for the MICCAI Best Paper Shortlist.</div></li>
+  <li><span>2026.09</span><div><strong>Brain-DiT</strong>, shortlisted for the MICCAI Best Paper Award, appeared in the <a href="https://doi.org/10.1007/978-3-032-38239-9_6">MICCAI proceedings</a>.</div></li>
+  <li><span>2026.09</span><div><strong>FlexiBrain</strong> appeared in the <a href="https://doi.org/10.1007/978-3-032-37261-1_25">ECCV proceedings</a>.</div></li>
+  <li><span>2026.07</span><div><strong>Omni-fMRI</strong> appeared in the <a href="https://proceedings.mlr.press/v306/wang26jv.html">ICML proceedings</a>.</div></li>
 </ul>
 
 <span class="anchor" id="publications"></span>
@@ -52,7 +55,7 @@ redirect_from:
   </div>
   <div class="paper-box-text" markdown="1">
 
-  <p class="paper-title">FlatClip: Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps</p>
+  <p class="paper-title"><a href="https://arxiv.org/abs/2609.31204">FlatClip: Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps</a></p>
 
   <p class="paper-authors"><strong>Mo Wang</strong>, Wenhao Ye, Zihan Ning, Jiayu Zuo, Junfeng Xia, Hongkai Wen<sup>*</sup>, Quanying Liu<sup>*</sup></p>
 
@@ -186,7 +189,7 @@ redirect_from:
 <ul class="timeline-list">
   <li><span>2022 - 2026</span><div><strong>PhD candidate in Computer Science</strong><br>Department of Computer Science, University of Warwick, UK</div></li>
   <li><span>2019 - 2020</span><div><strong>MSc in Computer Science</strong><br>Department of Computer Science, University of Birmingham, UK</div></li>
-  <li><span>2015 - 2019</span><div><strong>BS in the Internet of Things</strong><br>Department of Computer Science, Northwest University, China</div></li>
+  <li><span>2015 - 2019</span><div><strong>BS in Internet of Things</strong><br>Department of Computer Science, Northwest University, China</div></li>
 </ul>
 
 <span class="anchor" id="experience"></span>

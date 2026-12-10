@@ -13,7 +13,7 @@ redirect_from:
 <div class="intro-copy">
   <p>I study how functional brain organization varies across individuals and how fMRI foundation models can capture those differences to guide personalized neuromodulation. I use large-scale fMRI and EEG data to study brain development and build individualized brain atlases.</p>
 
-  <p>I am a PhD candidate in Computer Science at the University of Warwick, supervised by <a href="https://scholar.google.com/citations?user=SSbjWKAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Hongkai Wen on Google Scholar">Prof. Hongkai Wen</a> and <a href="https://scholar.google.com/citations?user=0MtAVz4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Jianfeng Feng on Google Scholar">Prof. Jianfeng Feng</a> at Warwick, and <a href="https://scholar.google.com/citations?user=UpP9hJ8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Quanying Liu on Google Scholar">Prof. Quanying Liu</a> at the Southern University of Science and Technology (SUSTech), where I have been a visiting student.</p>
+  <p>I am a PhD candidate in Computer Science at the University of Warwick, supervised by <a href="https://scholar.google.com/citations?user=SSbjWKAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Hongkai Wen on Google Scholar">Prof. Hongkai Wen</a> at Warwick and <a href="https://scholar.google.com/citations?user=UpP9hJ8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Quanying Liu on Google Scholar">Prof. Quanying Liu</a> at the Southern University of Science and Technology (SUSTech), where I have been a visiting student.</p>
 
   <p>Explore our fMRI foundation models at <a href="https://www.fmriatlas.com/">fMRIatlas</a>.</p>
 </div>

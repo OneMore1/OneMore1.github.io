@@ -49,7 +49,7 @@ const html = `<!DOCTYPE html>
 <title>${esc(c.site.title)}</title>
 <meta name="description" content="${esc(plain(c.about[0]))}">
 <meta name="author" content="${esc(p.name)}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="${esc(c.site.url)}">
 <meta property="og:type" content="profile">
@@ -62,7 +62,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" sizes="180x180" href="images/icon.png">
 <link rel="manifest" href="images/site.webmanifest">
 <link rel="preload" href="assets/fonts/google-sans-flex-500.woff" as="font" type="font/woff" crossorigin>
-<script>(()=>{let t;try{t=localStorage.getItem('mw-theme')}catch{}document.documentElement.dataset.theme=t==='light'?'light':'dark'})()</script>
+<script>(()=>{let t;try{t=localStorage.getItem('mw-theme')}catch{}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})()</script>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>

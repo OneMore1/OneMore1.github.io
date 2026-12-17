@@ -201,7 +201,7 @@ function zoom() {
 
 const canvas = one('canvas[data-brain]');
 if (canvas) heroBrain(canvas);
-/* ---------- Black / white switch (black unless the visitor picked white) ---------- */
+/* ---------- Black / white switch (white unless the visitor picked black) ---------- */
 function themeSwitch() {
   const b = one('[data-mode]'); if (!b) return;
   const sync = () => { const L = document.documentElement.dataset.theme === 'light'; b.setAttribute('aria-label', L ? 'Switch to the black theme' : 'Switch to the white theme'); one('meta[name="theme-color"]')?.setAttribute('content', L ? '#ffffff' : '#000000'); };

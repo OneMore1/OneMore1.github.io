@@ -10,16 +10,32 @@
     "fields": "AI · neuroimaging · computational neuroscience",
     "affiliation": "University of Warwick",
     "location": "Coventry / Shenzhen",
-    "email": "Mo.Wang.1@warwick.ac.uk",
+    "email": "mowang2727@gmail.com",
     "github": "OneMore1"
   },
   "hero": {
-    "tagline": ["fMRI foundation models", "brain organization", "personalized neuromodulation"],
+    "tagline": [
+      "fMRI foundation models",
+      "brain organization",
+      "personalized neuromodulation"
+    ],
     "views": [
-      { "id": "signals", "label": "Signals" },
-      { "id": "features", "label": "Features" },
-      { "id": "atlas", "label": "Atlases" },
-      { "id": "stim", "label": "Neuromodulation" }
+      {
+        "id": "signals",
+        "label": "Signals"
+      },
+      {
+        "id": "features",
+        "label": "Features"
+      },
+      {
+        "id": "atlas",
+        "label": "Atlases"
+      },
+      {
+        "id": "stim",
+        "label": "Neuromodulation"
+      }
     ]
   },
   "about": [
@@ -28,27 +44,86 @@
     "Explore our fMRI foundation models at <a href=\"https://www.fmriatlas.com/\">fMRIatlas</a>."
   ],
   "news": [
-    { "date": "2026.10", "html": "Our <a href=\"https://doi.org/10.1007/s12264-026-01738-8\">study of theta-band stimulation and food reward prediction errors</a> was published in <em>Neuroscience Bulletin</em>." },
-    { "date": "2026.09", "html": "<strong>FlatClip</strong> was accepted to NeurIPS 2026." },
-    { "date": "2026.09", "html": "<strong>BrainWorld</strong> was selected for an oral presentation at NeurIPS 2026." },
-    { "date": "2026.09", "html": "<strong>Brain-DiT</strong>, shortlisted for the MICCAI Best Paper Award, appeared in the <a href=\"https://doi.org/10.1007/978-3-032-38239-9_6\">MICCAI proceedings</a>." },
-    { "date": "2026.09", "html": "<strong>FlexiBrain</strong> appeared in the <a href=\"https://doi.org/10.1007/978-3-032-37261-1_25\">ECCV proceedings</a>." },
-    { "date": "2026.07", "html": "<strong>Omni-fMRI</strong> appeared in the <a href=\"https://proceedings.mlr.press/v306/wang26jv.html\">ICML proceedings</a>." }
+    {
+      "date": "2026.12",
+      "html": "Our <a href=\"https://arxiv.org/abs/2609.27232\">scaling study of fMRI foundation models</a> was accepted to AAAI 2027."
+    },
+    {
+      "date": "2026.10",
+      "html": "Our <a href=\"https://doi.org/10.1007/s12264-026-01738-8\">study of theta-band stimulation and food reward prediction errors</a> was published in <em>Neuroscience Bulletin</em>."
+    },
+    {
+      "date": "2026.09",
+      "html": "<strong>FlatClip</strong> was accepted to NeurIPS 2026."
+    },
+    {
+      "date": "2026.09",
+      "html": "<strong>BrainWorld</strong> was selected for an oral presentation at NeurIPS 2026."
+    },
+    {
+      "date": "2026.09",
+      "html": "<strong>Brain-DiT</strong>, shortlisted for the MICCAI Best Paper Award, appeared in the <a href=\"https://doi.org/10.1007/978-3-032-38239-9_6\">MICCAI proceedings</a>."
+    },
+    {
+      "date": "2026.09",
+      "html": "<strong>FlexiBrain</strong> appeared in the <a href=\"https://doi.org/10.1007/978-3-032-37261-1_25\">ECCV proceedings</a>."
+    },
+    {
+      "date": "2026.07",
+      "html": "<strong>Omni-fMRI</strong> appeared in the <a href=\"https://proceedings.mlr.press/v306/wang26jv.html\">ICML proceedings</a>."
+    }
   ],
   "publicationNote": "<sup>&dagger;</sup> Equal contribution; <sup>*</sup> co-corresponding author.",
   "selected": [
+    {
+      "name": "fMRI Scaling Study",
+      "subtitle": "A Scaling Study for fMRI Foundation Models",
+      "title": "A Scaling Study for fMRI Foundation Models",
+      "url": "https://arxiv.org/abs/2609.27232",
+      "venue": "AAAI 2027",
+      "image": "images/scaling-study.webp",
+      "width": 1400,
+      "height": 781,
+      "alt": "Scaling of linear-probe error with pretraining compute, the NeuroJEPA framework, joint scaling of model and data, and diminishing returns from repeated exposure",
+      "authors": "Wenhao Ye, Xuanye Pan, Junfeng Xia, Junxiang Zhang, Junjie Yu, <strong>Mo Wang<sup>*</sup></strong>, Quanying Liu<sup>*</sup>",
+      "summary": "A controlled study of how pretraining data, model size and training duration shape the generalization of fMRI foundation models, with pretraining data from more than 200 source datasets and over 10,000 GPU-hours of experiments.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2609.27232"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/derrz2/neurojepa"
+        },
+        {
+          "label": "Weights",
+          "url": "https://github.com/derrz2/neurojepa/tree/main/checkpoints"
+        }
+      ],
+      "project": "https://www.fmriatlas.com/models/scaling-study"
+    },
     {
       "name": "FlatClip",
       "subtitle": "Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps",
       "title": "FlatClip: Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps",
       "url": "https://arxiv.org/abs/2609.31204",
       "venue": "NeurIPS 2026",
-      "image": "images/flatclip.webp", "width": 1150, "height": 555, "alt": "FlatClip pipeline",
+      "image": "images/flatclip.webp",
+      "width": 1150,
+      "height": 555,
+      "alt": "FlatClip pipeline",
       "authors": "<strong>Mo Wang</strong>, Wenhao Ye, Zihan Ning, Jiayu Zuo, Junfeng Xia, Hongkai Wen<sup>*</sup>, Quanying Liu<sup>*</sup>",
       "summary": "FlatClip reuses a frozen image foundation model over geometry-aware cortical flatmap sequences, providing a practical surface-level baseline between ROI and voxel representations.",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2609.31204" },
-        { "label": "Code", "url": "https://github.com/OneMore1/FlatClip" }
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2609.31204"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/OneMore1/FlatClip"
+        }
       ],
       "project": "https://www.fmriatlas.com/models/flatclip"
     },
@@ -57,13 +132,23 @@
       "subtitle": "A Structural-Prior-Conditioned Generative Model for Whole-Brain 4D fMRI Dynamics",
       "title": "BrainWorld: A Structural-Prior-Conditioned Generative Model for Whole-Brain 4D fMRI Dynamics",
       "url": "https://arxiv.org/abs/2606.17742",
-      "venue": "NeurIPS 2026", "honour": "Oral",
-      "image": "images/brainworld.webp", "width": 960, "height": 500, "alt": "BrainWorld framework",
+      "venue": "NeurIPS 2026",
+      "honour": "Oral",
+      "image": "images/brainworld.webp",
+      "width": 960,
+      "height": 500,
+      "alt": "BrainWorld framework",
       "authors": "Junfeng Xia, Wenhao Ye, Junxiang Zhang, Xuanye Pan, <strong>Mo Wang<sup>*</sup></strong>, Quanying Liu<sup>*</sup>",
       "summary": "A structural-prior-conditioned generative model for long-horizon whole-brain 4D fMRI dynamics and transferable multimodal representation learning.",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2606.17742" },
-        { "label": "Code", "url": "https://github.com/REDMAO4869/BrainWorld" }
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2606.17742"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/REDMAO4869/BrainWorld"
+        }
       ],
       "project": "https://www.fmriatlas.com/models/brainworld"
     },
@@ -73,13 +158,25 @@
       "title": "FlexiBrain: A Mamba-JEPA Architecture for Voxel-Level Representation Learning from Variable-Resolution Native fMRI",
       "url": "https://link.springer.com/chapter/10.1007/978-3-032-37261-1_25",
       "venue": "ECCV 2026",
-      "image": "images/flexibrain.webp", "width": 1178, "height": 495, "alt": "FlexiBrain framework",
+      "image": "images/flexibrain.webp",
+      "width": 1178,
+      "height": 495,
+      "alt": "FlexiBrain framework",
       "authors": "<strong>Mo Wang<sup>&dagger;</sup></strong>, Wenhao Ye<sup>&dagger;</sup>, Junfeng Xia<sup>&dagger;</sup>, Minghao Xu, Hongkai Wen, Quanying Liu",
       "summary": "Voxel-level representation learning for variable-resolution native fMRI through flexible spatial-temporal patching and Mamba-based predictive learning.",
       "links": [
-        { "label": "Paper", "url": "https://link.springer.com/chapter/10.1007/978-3-032-37261-1_25" },
-        { "label": "Code", "url": "https://github.com/OneMore1/FlexiBrain" },
-        { "label": "Model", "url": "https://huggingface.co/OneMore1/FlexiBrain" }
+        {
+          "label": "Paper",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-032-37261-1_25"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/OneMore1/FlexiBrain"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/OneMore1/FlexiBrain"
+        }
       ],
       "project": "https://www.fmriatlas.com/models/flexibrain"
     },
@@ -88,13 +185,23 @@
       "subtitle": "A Universal Multi-state fMRI Foundation Model with Metadata-Conditioned Pretraining",
       "title": "Brain-DiT: A Universal Multi-state fMRI Foundation Model with Metadata-Conditioned Pretraining",
       "url": "https://arxiv.org/abs/2604.12683",
-      "venue": "MICCAI 2026", "honour": "Best Paper Shortlist",
-      "image": "images/brain-dit.webp", "width": 912, "height": 598, "alt": "Brain-DiT framework",
+      "venue": "MICCAI 2026",
+      "honour": "Best Paper Shortlist",
+      "image": "images/brain-dit.webp",
+      "width": 912,
+      "height": 598,
+      "alt": "Brain-DiT framework",
       "authors": "Junfeng Xia, Wenhao Ye, Xuanye Pan, Xinyu Shen, <strong>Mo Wang<sup>*</sup></strong>, Quanying Liu<sup>*</sup>",
       "summary": "Metadata-conditioned diffusion pretraining for multi-state fMRI and downstream demographic and clinical prediction.",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2604.12683" },
-        { "label": "Code", "url": "https://github.com/REDMAO4869/Brain-DiT" }
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2604.12683"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/REDMAO4869/Brain-DiT"
+        }
       ],
       "project": "https://www.fmriatlas.com/models/brain-dit"
     },
@@ -104,14 +211,29 @@
       "title": "Omni-fMRI: A Universal Atlas-Free fMRI Foundation Model",
       "url": "https://openreview.net/forum?id=Rc8th2rXXe",
       "venue": "ICML 2026",
-      "image": "images/omni-fmri.webp", "width": 1400, "height": 614, "alt": "Omni-fMRI framework",
+      "image": "images/omni-fmri.webp",
+      "width": 1400,
+      "height": 614,
+      "alt": "Omni-fMRI framework",
       "authors": "<strong>Mo Wang<sup>&dagger;</sup></strong>, Wenhao Ye<sup>&dagger;</sup>, Junfeng Xia, Junxiang Zhang, Xuanye Pan, Minghao Xu, Haotian Deng, Hongkai Wen, Quanying Liu",
       "summary": "Atlas-free representation learning for broad fMRI analysis across cohorts, brain states, and downstream tasks.",
       "links": [
-        { "label": "Paper", "url": "https://openreview.net/forum?id=Rc8th2rXXe" },
-        { "label": "Code", "url": "https://github.com/OneMore1/Omni-fMRI" },
-        { "label": "Model", "url": "https://huggingface.co/OneMore1/Omni-fMRI" },
-        { "label": "Docker", "url": "https://hub.docker.com/r/onemore1/onmi-fmri" }
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=Rc8th2rXXe"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/OneMore1/Omni-fMRI"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/OneMore1/Omni-fMRI"
+        },
+        {
+          "label": "Docker",
+          "url": "https://hub.docker.com/r/onemore1/onmi-fmri"
+        }
       ],
       "project": "https://www.fmriatlas.com/models/omni-fmri"
     },
@@ -121,12 +243,21 @@
       "title": "DCA: Graph-Guided Deep Embedding Clustering for Brain Atlases",
       "url": "https://arxiv.org/abs/2509.01426",
       "venue": "NeurIPS 2025",
-      "image": "images/dca.webp", "width": 1400, "height": 870, "alt": "DCA brain atlas framework",
+      "image": "images/dca.webp",
+      "width": 1400,
+      "height": 870,
+      "alt": "DCA brain atlas framework",
       "authors": "<strong>Mo Wang<sup>&dagger;</sup></strong>, Kaining Peng<sup>&dagger;</sup>, Jingsheng Tang<sup>&dagger;</sup>, Hongkai Wen, Quanying Liu",
       "summary": "Graph-guided deep clustering for data-driven atlas construction and interpretable personalized functional organization.",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2509.01426" },
-        { "label": "Code", "url": "https://github.com/ncclab-sustech/DCA" }
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2509.01426"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ncclab-sustech/DCA"
+        }
       ],
       "project": "https://www.fmriatlas.com/models/dca"
     },
@@ -136,12 +267,21 @@
       "title": "Multi-objective optimization via evolutionary algorithm (MOVEA) for high-definition transcranial electrical stimulation of the human brain",
       "url": "https://doi.org/10.1016/j.neuroimage.2023.120331",
       "venue": "NeuroImage 2023",
-      "image": "images/movea.webp", "width": 1400, "height": 695, "alt": "MOVEA optimization framework",
+      "image": "images/movea.webp",
+      "width": 1400,
+      "height": 695,
+      "alt": "MOVEA optimization framework",
       "authors": "<strong>Mo Wang</strong>, Kexin Lou, Zeming Liu, Pengfei Wei, Quanying Liu",
       "summary": "A multi-objective evolutionary framework for individualized stimulation planning across intensity, focality, and avoidance-region constraints.",
       "links": [
-        { "label": "Paper", "url": "https://doi.org/10.1016/j.neuroimage.2023.120331" },
-        { "label": "Code", "url": "https://github.com/ncclab-sustech/MOVEA" }
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1016/j.neuroimage.2023.120331"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ncclab-sustech/MOVEA"
+        }
       ]
     }
   ],
@@ -149,66 +289,148 @@
     {
       "title": "Theta-Band Temporal Interference Stimulation Modulates Food Reward Prediction Error Encoding in Individuals with Elevated Food Addiction Symptoms.",
       "authors": "Yatong Wen, <strong>Mo Wang</strong>, Xinwen Dong, Mateusz Gola, Quanying Liu, Yiheng Tu<sup>*</sup>, Yonghui Li<sup>*</sup>.",
-      "venue": "Neuroscience Bulletin", "year": "2026",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1007/s12264-026-01738-8" }]
+      "venue": "Neuroscience Bulletin",
+      "year": "2026",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1007/s12264-026-01738-8"
+        }
+      ]
     },
     {
       "title": "Omni-Sleep: A Sleep Foundation Model via Hierarchical Contrastive Learning of CNS-ANS Dynamic.",
       "authors": "Zhoujie Hou, Song Wang, Kexin Lou, <strong>Mo Wang</strong>, Chen Wei, Quanying Liu.",
-      "venue": "MICCAI", "year": "2026",
-      "links": [{ "label": "Paper", "url": "https://arxiv.org/abs/2607.07720" }, { "label": "Code", "url": "https://github.com/AutoBrain-sleep/OmniSleep" }]
+      "venue": "MICCAI",
+      "year": "2026",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2607.07720"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/AutoBrain-sleep/OmniSleep"
+        }
+      ]
     },
     {
       "title": "A 5.0 T Ultra-High-Field fMRI Dataset for Naturalistic Visual Scene Processing.",
       "authors": "Gengchen Ye<sup>&dagger;</sup>, <strong>Mo Wang<sup>&dagger;</sup></strong>, Chiyin Li, Yihao Peng, Yilin Qian, Yutao Wang, Xinyi Si, Shaoxin Xiang, Fanzhi Jiang, Lu Wang, Ming Zhang.",
-      "venue": "Scientific Data", "year": "2026",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1038/s41597-026-07885-x" }]
+      "venue": "Scientific Data",
+      "year": "2026",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1038/s41597-026-07885-x"
+        }
+      ]
     },
     {
       "title": "OpTI-Mouse: Optimization for Targeted Temporal Interference Stimulation in the Mouse Brain.",
       "authors": "Jingsheng Tang<sup>&dagger;</sup>, Zhengkang Zhou<sup>&dagger;</sup>, Yingyue Xin, Zihan Ning, Pengfei Wei, <strong>Mo Wang<sup>*</sup></strong>, Quanying Liu<sup>*</sup>.",
-      "venue": "EMBC", "year": "2026",
-      "links": [{ "label": "Paper", "url": "https://arxiv.org/abs/2606.15192" }]
+      "venue": "EMBC",
+      "year": "2026",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2606.15192"
+        }
+      ]
     },
     {
       "title": "Personalized transcranial electrical stimulation: A review of computational modeling and optimization.",
       "authors": "<strong>Mo Wang</strong>, Kexin Zheng, Yawen Xin, Xinyi Chen, Yifei Liu, Huichun Luo, Ti-Fei Yuan, Hongkai Wen, Pengfei Wei, Quanying Liu.",
-      "venue": "Journal of Neural Engineering", "year": "2026",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1088/1741-2552/ae4d8d" }]
+      "venue": "Journal of Neural Engineering",
+      "year": "2026",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1088/1741-2552/ae4d8d"
+        }
+      ]
     },
     {
       "title": "Transcranial temporal interference stimulation precisely targets deep brain regions to regulate eye movements.",
       "authors": "<strong>Mo Wang<sup>&dagger;</sup></strong>, Sixian Song<sup>&dagger;</sup>, Dan Li, Guangchao Zhao, Yu Luo, Yi Tian, et al.",
-      "venue": "Neuroscience Bulletin", "year": "2025",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1007/s12264-025-01387-3" }]
+      "venue": "Neuroscience Bulletin",
+      "year": "2025",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1007/s12264-025-01387-3"
+        }
+      ]
     },
     {
       "title": "Frequency-specific and state-dependent neural responses to brain stimulation.",
       "authors": "Huichun Luo<sup>&dagger;</sup>, Xiaolai Ye<sup>&dagger;</sup>, Hui-Ting Cai<sup>&dagger;</sup>, <strong>Mo Wang<sup>&dagger;</sup></strong>, et al.",
-      "venue": "Molecular Psychiatry", "year": "2025",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1038/s41380-025-02892-7" }]
+      "venue": "Molecular Psychiatry",
+      "year": "2025",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1038/s41380-025-02892-7"
+        }
+      ]
     },
     {
       "title": "Stimulation of an entorhinal-hippocampal extinction circuit facilitates fear extinction in a post-traumatic stress disorder model.",
       "authors": "Ze-Jie Lin, Xue Gu, Wan-Kun Gong, <strong>Mo Wang</strong>, Yan-Jiao Wu, Qi Wang, Xin-Rong Wu, Xin-Yu Zhao, Michael X. Zhu, Lu-Yang Wang, Quanying Liu, Ti-Fei Yuan, Wei-Guang Li, Tian-Le Xu.",
-      "venue": "The Journal of Clinical Investigation", "year": "2024",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1172/JCI181095" }]
+      "venue": "The Journal of Clinical Investigation",
+      "year": "2024",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1172/JCI181095"
+        }
+      ]
     },
     {
       "title": "Explainable fMRI-based brain decoding via spatial temporal-pyramid graph convolutional network.",
       "authors": "Ziyuan Ye, Youzhi Qu, Zhichao Liang, <strong>Mo Wang</strong>, Quanying Liu.",
-      "venue": "Human Brain Mapping", "year": "2023",
-      "links": [{ "label": "Paper", "url": "https://doi.org/10.1002/hbm.26255" }]
+      "venue": "Human Brain Mapping",
+      "year": "2023",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1002/hbm.26255"
+        }
+      ]
     }
   ],
   "education": [
-    { "years": "2022 - 2026", "role": "PhD candidate in Computer Science", "place": "Department of Computer Science, University of Warwick, UK" },
-    { "years": "2019 - 2020", "role": "MSc in Computer Science", "place": "Department of Computer Science, University of Birmingham, UK" },
-    { "years": "2015 - 2019", "role": "BS in Internet of Things", "place": "Department of Computer Science, Northwest University, China" }
+    {
+      "years": "2022 - 2026",
+      "role": "PhD candidate in Computer Science",
+      "place": "Department of Computer Science, University of Warwick, UK"
+    },
+    {
+      "years": "2019 - 2020",
+      "role": "MSc in Computer Science",
+      "place": "Department of Computer Science, University of Birmingham, UK"
+    },
+    {
+      "years": "2015 - 2019",
+      "role": "BS in Internet of Things",
+      "place": "Department of Computer Science, Northwest University, China"
+    }
   ],
   "experience": [
-    { "years": "2025 - 2026", "role": "Visiting Student", "place": "Department of Biomedical Engineering, Southern University of Science and Technology, China" },
-    { "years": "2021 - 2022", "role": "Research Assistant", "place": "Southern University of Science and Technology, China" },
-    { "years": "2020 - 2021", "role": "Research Assistant", "place": "University of Birmingham, UK" }
+    {
+      "years": "2025 - 2026",
+      "role": "Visiting Student",
+      "place": "Department of Biomedical Engineering, Southern University of Science and Technology, China"
+    },
+    {
+      "years": "2021 - 2022",
+      "role": "Research Assistant",
+      "place": "Southern University of Science and Technology, China"
+    },
+    {
+      "years": "2020 - 2021",
+      "role": "Research Assistant",
+      "place": "University of Birmingham, UK"
+    }
   ]
 }

@@ -38,7 +38,7 @@ const timeline = rows => `<ol class="timeline">${rows.map(r => `
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: p.name, url: c.site.url, email: `mailto:${p.email}`,
   jobTitle: p.role, affiliation: { '@type': 'CollegeOrUniversity', name: p.affiliation },
-  sameAs: [`https://github.com/${p.github}`], description: plain(c.about[0]), image: new URL('images/avatar.webp', c.site.url).href
+  sameAs: [`https://github.com/${p.github}`], description: plain(c.about[0]), image: new URL('images/portrait.webp', c.site.url).href
 };
 
 const html = `<!DOCTYPE html>
@@ -50,7 +50,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${esc(plain(c.about[0]))}">
 <meta name="author" content="${esc(p.name)}">
 <meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="${esc(c.site.url)}">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en">
@@ -62,6 +62,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" sizes="180x180" href="images/icon.png">
 <link rel="manifest" href="images/site.webmanifest">
 <link rel="preload" href="assets/fonts/google-sans-flex-500.woff" as="font" type="font/woff" crossorigin>
+<script>(()=>{let t;try{t=localStorage.getItem('mw-theme')}catch{}document.documentElement.dataset.theme=t==='light'?'light':'dark'})()</script>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
@@ -73,6 +74,7 @@ const html = `<!DOCTYPE html>
   <nav class="nav" aria-label="Sections">
    ${nav.map(([id, label]) => `<a href="#${id}" data-nav="${id}">${label}</a>`).join('\n   ')}
   </nav>
+  <button class="mode" type="button" data-mode aria-label="Switch to the white theme"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   ${ext('https://www.fmriatlas.com/', `<span class="g">fMRI</span>&nbsp;Atlas ${arrow}`, 'atlas-link')}
  </div>
 </header>
@@ -94,7 +96,7 @@ const html = `<!DOCTYPE html>
    <div class="hero-stage">
     <canvas data-brain data-src="assets/brain.bin" role="img" aria-label="A point-cloud brain that moves through four views: brain signals, features, personalized atlases and precise neuromodulation."></canvas>
     <div class="views" role="group" aria-label="Research view">
-     ${c.hero.views.map((v, i) => `<button type="button" data-view="${v.id}" aria-pressed="${i === 0}"><i></i>${esc(v.label)}</button>`).join('\n     ')}
+     ${c.hero.views.map((v, i) => { const btn = `<button type="button" data-view="${v.id}" aria-pressed="${i === 0}"><i></i>${esc(v.label)}</button>`; return i === 0 ? btn : `<span class="step"><span class="flow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${btn}</span>`; }).join('\n     ')}
     </div>
    </div>
   </div>
@@ -103,12 +105,10 @@ const html = `<!DOCTYPE html>
  <section class="section" id="about-me">
   <div class="wrap about">
    <aside class="card-id">
-    <img class="avatar" src="images/avatar.webp" width="480" height="480" alt="Portrait of ${esc(p.name)}">
+    <div class="portrait-box"><img class="portrait" src="images/portrait.webp" width="960" height="1200" alt="Portrait of ${esc(p.name)}"></div>
     <dl>
      <div><dt>Field</dt><dd>${esc(p.fields)}</dd></div>
-     <div><dt>Based in</dt><dd>${esc(p.location)}</dd></div>
      <div><dt>Email</dt><dd><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></dd></div>
-     <div><dt>GitHub</dt><dd>${ext(`https://github.com/${p.github}`, esc(p.github))}</dd></div>
     </dl>
    </aside>
    <div class="about-text">

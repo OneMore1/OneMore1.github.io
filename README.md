@@ -27,9 +27,15 @@ Commit `content.json` and `index.html` together. Any Node 18+ works.
     images/             portrait, paper figures, icons
     tools/make-points.py  generator for assets/brain.bin
 
+## Themes
+
+Black by default. The moon/sun button in the top bar switches to the white theme; the choice is kept in the
+browser (`localStorage`, key `mw-theme`). Colours are tokens at the top of `assets/site.css`
+(`:root` for black, `:root[data-theme="light"]` for white). The hero animation rebuilds its colours when the theme changes.
+
 ## Hero animation
 
-One point cloud, four views: signals on the cortex, points gathered into feature clusters, regions whose borders
+One point cloud, four views, linked by arrows from Signals onwards (the arrows light up as the view advances): signals on the cortex, points gathered into feature clusters, regions whose borders
 shift from one individual to the next, and the brain volume with a deep focus and two electrode pairs.
 The cortex and volume come from the fsaverage5 template. The networks, the four individuals, the focus and the
 electrode positions are generated for the animation; they are not measured data or a published atlas.

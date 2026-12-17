@@ -7,7 +7,7 @@
 <meta name="description" content="I study how functional brain organization varies across individuals and how fMRI foundation models can capture those differences to guide personalized neuromodulation. I use large-scale fMRI and EEG data to study brain development and build individualized brain atlases.">
 <meta name="author" content="Mo Wang">
 <meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://onemore1.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en">
@@ -19,8 +19,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/icon.png">
 <link rel="manifest" href="images/site.webmanifest">
 <link rel="preload" href="assets/fonts/google-sans-flex-500.woff" as="font" type="font/woff" crossorigin>
+<script>(()=>{let t;try{t=localStorage.getItem('mw-theme')}catch{}document.documentElement.dataset.theme=t==='light'?'light':'dark'})()</script>
 <link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mo Wang","url":"https://onemore1.github.io/","email":"mailto:Mo.Wang.1@warwick.ac.uk","jobTitle":"PhD candidate in Computer Science","affiliation":{"@type":"CollegeOrUniversity","name":"University of Warwick"},"sameAs":["https://github.com/OneMore1"],"description":"I study how functional brain organization varies across individuals and how fMRI foundation models can capture those differences to guide personalized neuromodulation. I use large-scale fMRI and EEG data to study brain development and build individualized brain atlases.","image":"https://onemore1.github.io/images/avatar.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mo Wang","url":"https://onemore1.github.io/","email":"mailto:mowang2727@gmail.com","jobTitle":"PhD candidate in Computer Science","affiliation":{"@type":"CollegeOrUniversity","name":"University of Warwick"},"sameAs":["https://github.com/OneMore1"],"description":"I study how functional brain organization varies across individuals and how fMRI foundation models can capture those differences to guide personalized neuromodulation. I use large-scale fMRI and EEG data to study brain development and build individualized brain atlases.","image":"https://onemore1.github.io/images/portrait.webp"}</script>
 </head>
 <body>
 <a class="skip" href="#about-me">Skip to content</a>
@@ -34,6 +35,7 @@
    <a href="#education" data-nav="education">Education</a>
    <a href="#experience" data-nav="experience">Experience</a>
   </nav>
+  <button class="mode" type="button" data-mode aria-label="Switch to the white theme"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <a class="atlas-link" href="https://www.fmriatlas.com/" target="_blank" rel="noopener"><span class="g">fMRI</span>&nbsp;Atlas <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  </div>
 </header>
@@ -47,7 +49,7 @@
     <p class="tagline"><span>fMRI foundation models</span><span>brain organization</span><span>personalized neuromodulation</span></p>
     <p class="actions">
      <a class="btn primary" href="#publications">Publications <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-     <a class="btn" href="mailto:Mo.Wang.1@warwick.ac.uk">Email</a>
+     <a class="btn" href="mailto:mowang2727@gmail.com">Email</a>
      <a class="btn" href="https://github.com/OneMore1" target="_blank" rel="noopener">GitHub</a>
      <a class="btn" href="https://www.fmriatlas.com/" target="_blank" rel="noopener">fMRI Atlas</a>
     </p>
@@ -56,9 +58,9 @@
     <canvas data-brain data-src="assets/brain.bin" role="img" aria-label="A point-cloud brain that moves through four views: brain signals, features, personalized atlases and precise neuromodulation."></canvas>
     <div class="views" role="group" aria-label="Research view">
      <button type="button" data-view="signals" aria-pressed="true"><i></i>Signals</button>
-     <button type="button" data-view="features" aria-pressed="false"><i></i>Features</button>
-     <button type="button" data-view="atlas" aria-pressed="false"><i></i>Atlases</button>
-     <button type="button" data-view="stim" aria-pressed="false"><i></i>Neuromodulation</button>
+     <span class="step"><span class="flow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button type="button" data-view="features" aria-pressed="false"><i></i>Features</button></span>
+     <span class="step"><span class="flow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button type="button" data-view="atlas" aria-pressed="false"><i></i>Atlases</button></span>
+     <span class="step"><span class="flow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button type="button" data-view="stim" aria-pressed="false"><i></i>Neuromodulation</button></span>
     </div>
    </div>
   </div>
@@ -67,12 +69,10 @@
  <section class="section" id="about-me">
   <div class="wrap about">
    <aside class="card-id">
-    <img class="avatar" src="images/avatar.webp" width="480" height="480" alt="Portrait of Mo Wang">
+    <div class="portrait-box"><img class="portrait" src="images/portrait.webp" width="960" height="1200" alt="Portrait of Mo Wang"></div>
     <dl>
      <div><dt>Field</dt><dd>AI · neuroimaging · computational neuroscience</dd></div>
-     <div><dt>Based in</dt><dd>Coventry / Shenzhen</dd></div>
-     <div><dt>Email</dt><dd><a href="mailto:Mo.Wang.1@warwick.ac.uk">Mo.Wang.1@warwick.ac.uk</a></dd></div>
-     <div><dt>GitHub</dt><dd><a href="https://github.com/OneMore1" target="_blank" rel="noopener">OneMore1</a></dd></div>
+     <div><dt>Email</dt><dd><a href="mailto:mowang2727@gmail.com">mowang2727@gmail.com</a></dd></div>
     </dl>
    </aside>
    <div class="about-text">
@@ -88,6 +88,7 @@
   <div class="wrap split">
    <h2 class="mark">News</h2>
    <ol class="news">
+    <li class="reveal"><time datetime="2026-12">2026.12</time><p>Our <a href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener">scaling study of fMRI foundation models</a> was accepted to AAAI 2027.</p></li>
     <li class="reveal"><time datetime="2026-10">2026.10</time><p>Our <a href="https://doi.org/10.1007/s12264-026-01738-8" target="_blank" rel="noopener">study of theta-band stimulation and food reward prediction errors</a> was published in <em>Neuroscience Bulletin</em>.</p></li>
     <li class="reveal"><time datetime="2026-09">2026.09</time><p><strong>FlatClip</strong> was accepted to NeurIPS 2026.</p></li>
     <li class="reveal"><time datetime="2026-09">2026.09</time><p><strong>BrainWorld</strong> was selected for an oral presentation at NeurIPS 2026.</p></li>
@@ -106,8 +107,21 @@
    </div>
    <div class="pubs">
     <article class="pub reveal">
+     <button class="pub-plate" type="button" data-zoom="images/scaling-study.webp" aria-label="Enlarge the fMRI Scaling Study figure">
+      <img src="images/scaling-study.webp" width="1400" height="781" alt="Scaling of linear-probe error with pretraining compute, the NeuroJEPA framework, joint scaling of model and data, and diminishing returns from repeated exposure" decoding="async">
+     </button>
+     <div class="pub-body">
+      <p class="pub-meta"><span class="venue">AAAI 2027</span></p>
+      <h3><a href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener" title="A Scaling Study for fMRI Foundation Models">fMRI Scaling Study</a></h3>
+      <p class="pub-title">A Scaling Study for fMRI Foundation Models</p>
+      <p class="authors">Wenhao Ye, Xuanye Pan, Junfeng Xia, Junxiang Zhang, Junjie Yu, <strong>Mo Wang<sup>*</sup></strong>, Quanying Liu<sup>*</sup></p>
+      <p class="summary">A controlled study of how pretraining data, model size and training duration shape the generalization of fMRI foundation models, with pretraining data from more than 200 source datasets and over 10,000 GPU-hours of experiments.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener">Paper</a><a href="https://github.com/derrz2/neurojepa" target="_blank" rel="noopener">Code</a><a href="https://github.com/derrz2/neurojepa/tree/main/checkpoints" target="_blank" rel="noopener">Weights</a><a class="project" href="https://www.fmriatlas.com/models/scaling-study" target="_blank" rel="noopener">Project page <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+     </div>
+    </article>
+    <article class="pub reveal">
      <button class="pub-plate" type="button" data-zoom="images/flatclip.webp" aria-label="Enlarge the FlatClip figure">
-      <img src="images/flatclip.webp" width="1150" height="555" alt="FlatClip pipeline" decoding="async">
+      <img src="images/flatclip.webp" width="1150" height="555" alt="FlatClip pipeline" loading="lazy" decoding="async">
      </button>
      <div class="pub-body">
       <p class="pub-meta"><span class="venue">NeurIPS 2026</span></p>
@@ -239,9 +253,9 @@
 
 <footer class="foot">
  <div class="wrap foot-in">
-  <p class="foot-mail"><a href="mailto:Mo.Wang.1@warwick.ac.uk">Mo.Wang.1@warwick.ac.uk</a></p>
+  <p class="foot-mail"><a href="mailto:mowang2727@gmail.com">mowang2727@gmail.com</a></p>
   <p class="foot-links"><a href="https://github.com/OneMore1" target="_blank" rel="noopener">GitHub</a><a href="https://www.fmriatlas.com/" target="_blank" rel="noopener">fMRI Atlas</a><a href="#top">Back to top</a></p>
-  <p class="foot-note">&copy; 2026 Mo Wang <i>/</i> Updated 2026-12-14</p>
+  <p class="foot-note">&copy; 2026 Mo Wang <i>/</i> Updated 2026-12-17</p>
  </div>
 </footer>
 

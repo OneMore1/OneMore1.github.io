@@ -34,21 +34,31 @@ async function heroBrain(canvas) {
   const tone = new Float32Array(256); for (let k = 0; k < 256; k++) tone[k] = ((k * 37) % 11) / 11 - .5;
   const netV = k => (k - 3) / 3;
 
-  // Colour table: 33 steps along blue - pale - red, by 10 brightness steps.
-  const C = 33, B = 10, lut = [], stops = [[-1, 66, 87, 216], [-.5, 108, 134, 250], [0, 217, 220, 236], [.5, 245, 158, 138], [1, 236, 102, 80]];
-  for (let b = 0; b < B; b++) for (let c = 0; c < C; c++) {
-    const v = (c - 16) / 16, lum = .26 + .74 * b / (B - 1); let k = 0; while (k < 3 && v > stops[k + 1][0]) k++;
-    const a = stops[k], z = stops[k + 1], t = (v - a[0]) / (z[0] - a[0]);
-    lut.push(`rgb(${(a[1] + (z[1] - a[1]) * t) * lum | 0},${(a[2] + (z[2] - a[2]) * t) * lum | 0},${(a[3] + (z[3] - a[3]) * t) * lum | 0})`);
-  }
+  // Colour table: 33 steps along blue - pale - red, by 10 depth steps. On black, far points fade to black;
+  // on white, they fade to white and the scale is deepened. Rebuilt when the theme changes.
+  const C = 33, B = 10, light = () => document.documentElement.dataset.theme === 'light';
+  let lut = [];
+  const buildLut = () => {
+    const L = light(), stops = L ? [[-1, 40, 62, 196], [-.5, 92, 124, 240], [0, 128, 132, 158], [.5, 238, 126, 98], [1, 204, 58, 40]] : [[-1, 66, 87, 216], [-.5, 108, 134, 250], [0, 217, 220, 236], [.5, 245, 158, 138], [1, 236, 102, 80]];
+    lut = [];
+    for (let b = 0; b < B; b++) for (let c = 0; c < C; c++) {
+      const v = (c - 16) / 16, f = b / (B - 1); let k = 0; while (k < 3 && v > stops[k + 1][0]) k++;
+      const a = stops[k], z = stops[k + 1], t = (v - a[0]) / (z[0] - a[0]), rgb = [1, 2, 3].map(n => a[n] + (z[n] - a[n]) * t);
+      lut.push(L ? `rgb(${rgb.map(x => 255 + (x - 255) * (.24 + .76 * f) | 0)})` : `rgb(${rgb.map(x => x * (.26 + .74 * f) | 0)})`);
+    }
+  };
+  buildLut();
+  new MutationObserver(() => { buildLut(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const key = new Uint16Array(N), sx = new Float32Array(N), sy = new Float32Array(N), ss = new Float32Array(N), order = new Uint32Array(N), start = new Uint32Array(C * B + 1);
 
   const modes = ['signals', 'features', 'atlas', 'stim'], buttons = all('[data-view]'), DWELL = 6200;
   let mode = 0, wE = 0, wA = 0, wT = 0, yaw = -0.95, yawDrag = 0, tilt = 0, tiltTo = 0, nudge = 0, nudgeTo = 0, W = 0, H = 0, dpr = 1;
   let t0 = performance.now(), last = t0, holdUntil = 0, visible = true, frame = 0, born = t0, cycleFrom = t0, cycleBase = 0;
   let indA = 0, indB = 0, indMix = 1, indNext = 0;
+  const flows = all('.flow');
   const setMode = (i, manual) => {
     mode = i; for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === modes[i]));
+    flows.forEach((f, k) => f.classList.toggle('is-on', k < i));      // the arrows light up from Signals to the current view
     if (manual) { holdUntil = performance.now() + 15000; cycleBase = i; cycleFrom = holdUntil; }
     if (i === 2) indNext = performance.now() + 1500;
     if (reduce) { wE = +(i === 1); wA = +(i === 2); wT = +(i === 3); draw(performance.now()); }
@@ -114,10 +124,11 @@ async function heroBrain(canvas) {
     if (wT > .02) {   // two electrode pairs on the scalp, their paths crossing at the focus
       const proj = (x, y, z) => { const xr = x * ct - y * st, yr = x * st + y * ct, zr = z * cp - yr * sp, pers = 1 / (1 - (z * sp + yr * cp) / 720); return [cx - xr * scale * pers, cy - zr * scale * pers + 6]; };
       const f = proj(TX, TY, TZ), glow = ctx.createRadialGradient(f[0], f[1], 0, f[0], f[1], 58 * scale);
-      glow.addColorStop(0, `rgba(240,112,90,${.42 * wT * pulse})`); glow.addColorStop(.4, `rgba(240,112,90,${.12 * wT})`); glow.addColorStop(1, 'rgba(240,112,90,0)');
-      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = glow; ctx.fillRect(f[0] - 60 * scale, f[1] - 60 * scale, 120 * scale, 120 * scale); ctx.globalCompositeOperation = 'source-over';
+      const Lt = light(), gc = Lt ? '212,83,61' : '240,112,90';
+      glow.addColorStop(0, `rgba(${gc},${(Lt ? .28 : .42) * wT * pulse})`); glow.addColorStop(.4, `rgba(${gc},${(Lt ? .08 : .12) * wT})`); glow.addColorStop(1, `rgba(${gc},0)`);
+      ctx.globalCompositeOperation = Lt ? 'multiply' : 'lighter'; ctx.fillStyle = glow; ctx.fillRect(f[0] - 60 * scale, f[1] - 60 * scale, 120 * scale, 120 * scale); ctx.globalCompositeOperation = 'source-over';
       ELEC.forEach((el, n) => {
-        const q = proj(el[0], el[1], el[2]), col = n < 2 ? '142,162,255' : '245,158,138';
+        const q = proj(el[0], el[1], el[2]), col = n < 2 ? (Lt ? '61,89,214' : '142,162,255') : (Lt ? '212,83,61' : '245,158,138');
         ctx.strokeStyle = `rgba(${col},${.2 * wT})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(f[0], f[1]); ctx.stroke();
         ctx.strokeStyle = `rgba(${col},${.85 * wT})`; ctx.lineWidth = 1.5; ctx.setLineDash([3, 9]); ctx.lineDashOffset = -t * 18;
         ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(f[0], f[1]); ctx.stroke(); ctx.setLineDash([]);
@@ -190,4 +201,16 @@ function zoom() {
 
 const canvas = one('canvas[data-brain]');
 if (canvas) heroBrain(canvas);
-spy(); reveals(); zoom();
+/* ---------- Black / white switch (black unless the visitor picked white) ---------- */
+function themeSwitch() {
+  const b = one('[data-mode]'); if (!b) return;
+  const sync = () => { const L = document.documentElement.dataset.theme === 'light'; b.setAttribute('aria-label', L ? 'Switch to the black theme' : 'Switch to the white theme'); one('meta[name="theme-color"]')?.setAttribute('content', L ? '#ffffff' : '#000000'); };
+  b.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next; try { localStorage.setItem('mw-theme', next); } catch {}
+    sync();
+  });
+  sync();
+}
+
+spy(); reveals(); zoom(); themeSwitch();

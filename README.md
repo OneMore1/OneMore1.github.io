@@ -1,72 +1,41 @@
+# onemore1.github.io
 
-<h1 align="center">
-AcadHomepage
-</h1>
+Homepage of Mo Wang. A static page: no Jekyll, no dependencies. GitHub Pages serves the files as they are (`.nojekyll`).
 
-<div align="center">
+## Edit
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+All text lives in `content.json`: bio, news, selected and additional publications, education, experience.
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+    node build.mjs      # writes index.html
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+Commit `content.json` and `index.html` together. Any Node 18+ works.
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+- A news item: add an object at the top of `news`.
+- A selected publication: add an object to `selected` and put its figure in `images/` (WebP or PNG, about 1400 px wide). `project` is optional and adds the fMRI Atlas project-page link.
+- Links written as plain `<a href="https://...">` in `content.json` open in a new tab automatically.
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+## Files
 
-## Quick Start
+    index.html          generated page
+    about.html          redirect for the old /about.html address
+    content.json        all text and links
+    build.mjs           renders index.html from content.json
+    assets/site.css     styles (black, with the fMRI Atlas red and blue)
+    assets/site.js      hero animation, nav highlight, row reveals, figure zoom
+    assets/brain.bin    point data for the hero animation
+    assets/fonts/       Google Sans Flex and the mono face, with their licences
+    images/             portrait, paper figures, icons
+    tools/make-points.py  generator for assets/brain.bin
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+## Hero animation
 
-## Debug Locally
+One point cloud, four views: signals on the cortex, points gathered into feature clusters, regions whose borders
+shift from one individual to the next, and the brain volume with a deep focus and two electrode pairs.
+The cortex and volume come from the fsaverage5 template. The networks, the four individuals, the focus and the
+electrode positions are generated for the animation; they are not measured data or a published atlas.
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+To regenerate the data (needs numpy, scipy and the fsaverage5 files that ship with nilearn):
 
-# Acknowledges
+    python tools/make-points.py <path to nilearn/datasets/data/fsaverage5> assets/brain.bin
 
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+`index.html#view-atlas` (or `signals`, `features`, `stim`) opens the page on one view.

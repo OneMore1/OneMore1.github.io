@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mowang.space/sitemap.xml

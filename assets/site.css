@@ -73,6 +73,7 @@ i{font-style:normal}
 .kicker i{margin-inline:9px;color:var(--sep)}
 h1{font-size:clamp(52px,6.2vw,96px);line-height:.92;letter-spacing:-.045em;margin-left:-.04em}
 h1 span{display:inline}
+.name-aliases{font:400 15px/1.3 var(--mono);color:var(--muted)}
 .tagline{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:clamp(19px,1.7vw,24px);line-height:1.3;letter-spacing:-.012em;color:var(--ink-2)}
 .tagline span{display:flex;align-items:center;gap:14px}
 .tagline span::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--pale);flex:none}

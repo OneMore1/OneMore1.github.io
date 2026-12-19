@@ -1,11 +1,12 @@
 {
   "site": {
-    "title": "Mo Wang | Computational Neuroscience - Homepage",
-    "description": "fMRI foundation models · brain organization · personalized neuromodulation",
-    "url": "https://onemore1.github.io/"
+    "title": "Mo Wang (王漠) | Computational Neuroscience",
+    "description": "Mo Wang (王漠, Wang Mo) is a PhD candidate at the University of Warwick studying fMRI foundation models, brain organization, and personalized neuromodulation.",
+    "url": "https://mowang.space/"
   },
   "person": {
     "name": "Mo Wang",
+    "alternateNames": ["王漠", "Wang Mo", "Wangmo", "Mowang"],
     "role": "PhD candidate in Computer Science",
     "fields": "AI · neuroimaging · computational neuroscience",
     "affiliation": "University of Warwick",

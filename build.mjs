@@ -36,7 +36,7 @@ const timeline = rows => `<ol class="timeline">${rows.map(r => `
      </ol>`;
 
 const jsonld = {
-  '@context': 'https://schema.org', '@type': 'Person', name: p.name, url: c.site.url, email: `mailto:${p.email}`,
+  '@context': 'https://schema.org', '@type': 'Person', name: p.name, alternateName: p.alternateNames, url: c.site.url, email: `mailto:${p.email}`,
   jobTitle: p.role, affiliation: { '@type': 'CollegeOrUniversity', name: p.affiliation },
   sameAs: [`https://github.com/${p.github}`], description: plain(c.about[0]), image: new URL('images/portrait.webp', c.site.url).href
 };
@@ -47,7 +47,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.site.title)}</title>
-<meta name="description" content="${esc(plain(c.about[0]))}">
+<meta name="description" content="${esc(c.site.description)}">
 <meta name="author" content="${esc(p.name)}">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="dark light">
@@ -85,6 +85,7 @@ const html = `<!DOCTYPE html>
    <div class="hero-copy">
     <p class="kicker"><span>${esc(p.role)}<i>/</i></span><span>${esc(p.affiliation)}</span></p>
     <h1>${p.name.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ')}</h1>
+    <p class="name-aliases">${p.alternateNames.slice(0, 2).map(esc).join(' · ')}</p>
     <p class="tagline">${c.hero.tagline.map(t => `<span>${esc(t)}</span>`).join('')}</p>
     <p class="actions">
      <a class="btn primary" href="#publications">Publications <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
